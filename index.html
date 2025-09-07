@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>محول المستندات إلى PowerPoint </title>
+    <!-- إضافة خطوط عربية -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Almarai:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Changa:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/png" href="favicon.png">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🔄 محول المستندات إلى PowerPoint </h1>
+            <p>حول مستندات Word وPDF إلى عروض تقديمية احترافية بسهولة مع قوالب وتأثيرات مميزة</p>
+        </div>
+
+        <div class="main-content">
+            <div class="section">
+                <h2 class="section-title">📄 المستند</h2>
+                
+                <div class="instructions">
+                    <h3>📌 التعليمات:</h3>
+                    <ul>
+                        <li>ارفع ملف Word (.docx) أو PDF (.pdf)</li>
+                        <li>انقر على الفقرات لتحديدها وإضافتها كشرائح</li>
+                        <li>عدل عناوين ومحتوى الشرائح</li>
+                        <li>أضف الصور إلى الشرائح</li>
+                        <li>اختر من بين القوالب والخطوط المتاحة</li>
+                        <li>صدّر العرض التقديمي كملف PowerPoint</li>
+                    </ul>
+                </div>
+
+                <div class="file-type-selector">
+                    <button class="file-type-btn active" data-type="all">كل الملفات</button>
+                    <button class="file-type-btn" data-type="docx">Word فقط</button>
+                    <button class="file-type-btn" data-type="pdf">PDF فقط</button>
+                </div>
+
+                <div class="upload-area" id="uploadArea">
+                    <div class="upload-icon">📁</div>
+                    <h3>انقر هنا لاختيار الملف</h3>
+                    <p>ملفات Word (.docx) أو PDF (.pdf)</p>
+                    <input type="file" id="fileInput" accept=".docx,.pdf">
+                </div>
+
+                <div id="pdfInfo" class="pdf-info" style="display: none;">
+                    <p>📄 تم تحميل ملف PDF بنجاح. سيتم استخراج النص منه لعرضه أدناه.</p>
+                    <p>ملاحظة: بعض ملفات PDF قد لا تدعم استخراج النص العربي إذا كانت تحتوي على نص كصور.</p>
+                </div>
+
+                <div id="documentViewer" class="document-viewer" style="display: none;">
+                    <!-- Document content will be displayed here -->
+                </div>
+            </div>
+
+            <div class="section">
+                <h2 class="section-title">📊 الشرائح</h2>
+                
+                <div class="template-selector" style="display: none;" id="templateSelector">
+                    <label for="templateSelect">🎨 اختر قالب العرض:</label>
+                    <select id="templateSelect">
+                        <option value="default">القالب الافتراضي</option>
+                        <option value="professional">احترافي (داكن)</option>
+                        <option value="modern">عصري (برتقالي)</option>
+                        <option value="simple">بسيط (أخضر)</option>
+                        <option value="corporate">شركات (أزرق)</option>
+                        <option value="creative">إبداعي (أحمر/برتقالي)</option>
+                        <option value="elegant">أنيق (بنفسجي/أزرق)</option>
+                        <option value="tech">تكنولوجي (أزرق/أخضر)</option>
+                    </select>
+                    
+                    <div class="template-preview default" id="templatePreview">
+                        معاينة القالب الافتراضي
+                    </div>
+                    
+                    <div class="font-selector">
+                        <label for="fontSelect">📝 اختر خط العرض:</label>
+                        <select id="fontSelect">
+                            <option value="Tajawal">Tajawal (افتراضي)</option>
+                            <option value="Cairo">Cairo</option>
+                            <option value="Almarai">Almarai</option>
+                            <option value="Changa">Changa</option>
+                            <option value="Arial">Arial</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="slides-container" id="slidesContainer">
+                    <p style="text-align: center; color: #999; padding: 40px;">
+                        لم تتم إضافة شرائح بعد<br>
+                        حدد فقرات من المستند لإضافتها
+                    </p>
+                </div>
+
+                <div class="action-buttons">
+                    <button class="btn btn-primary btn-large pulse" id="addSelectedBtn" style="display: none;">
+                        ➕ إضافة المحدد كشريحة
+                    </button>
+                    <button class="btn btn-success btn-large" id="exportBtn" style="display: none;">
+                        💾 تصدير إلى PowerPoint
+                    </button>
+                </div>
+
+                <div id="statusMessage"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- إطار الاتصال السفلي المصغر جدًا -->
+    <div class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <p>📧 abdo.bagua@yahoo.fr</p>
+            </div>
+            <div class="footer-section">
+                <p>محول المستندات إلى عروض تقديمية--- تصميم و اعداد الاستاذ بقة عبد الوهاب--- جميع الحقوق محفوظة © 2025  </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- External Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.12.313/pdf.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.12.313/pdf.worker.min.js"></script>
+    <script src="script.js"></script>
+    
+</body>
+</html>
